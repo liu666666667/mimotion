@@ -14,7 +14,13 @@ import os
 from util.aes_help import encrypt_data, decrypt_data
 import util.zepp_helper as zeppHelper
 import util.push_util as push_util
-
+# 全局请求超时：防止某个接口卡住导致整个 job 拖到 5 分钟被强杀
+import requests
+_orig_request = requests.sessions.Session.request
+def _request_with_timeout(self, *args, **kwargs):
+    kwargs.setdefault('timeout', 15)
+    return _orig_request(self, *args, **kwargs)
+requests.sessions.Session.request = _request_with_timeout
 try:
     from dotenv import load_dotenv
     load_dotenv(override=True)
