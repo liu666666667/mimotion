@@ -11,14 +11,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Checkout codes
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.PAT }}
-
-      steps:
       - name: Checkout codes
         uses: actions/checkout@v4
         with:
